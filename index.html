@@ -30,7 +30,7 @@
       "description": "Armado de PC, mantenimiento de cómputo, reparación de hardware y software, CCTV, redes Wi-Fi, servidores multimedia, puntos de venta POS, domótica, UPS, montaje de pantallas y cursos.",
       "telephone": "+52-313-118-1130",
       "areaServed": ["Tecomán", "Colima", "Caleras", "Madrid", "Armería", "Manzanillo"],
-      "openingHours": ["Sa 08:00-18:00", "Su 13:00-14:00"]
+      "openingHours": ["Sa 08:00-18:00", "Sa-Su 14:00-16:00"]
     }
     </script>
 
@@ -53,7 +53,7 @@
             overflow-x: hidden;
         }
 
-        /* Texto justificado sin cortar palabras con guiones */
+        /* Tipografía legible sin cortar palabras con guiones */
         p {
             text-align: justify;
             text-justify: inter-word;
@@ -61,6 +61,18 @@
             -webkit-hyphens: none;
             overflow-wrap: break-word;
             word-break: normal;
+        }
+
+        .glass-card p,
+        .gallery-item p,
+        .course-gallery-item p,
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
+        footer p {
+            text-align: left;
         }
 
         /* Animación suave para el botón flotante de WhatsApp */
@@ -97,16 +109,20 @@
             box-shadow: 0 14px 30px -12px rgba(14, 165, 233, 0.28);
         }
 
-        /* Transición de acordeón FAQ */
+        /* Transición de acordeón FAQ sin recorte de altura */
         .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease, opacity 0.35s ease;
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease, opacity 0.3s ease;
             opacity: 0;
         }
 
+        .faq-answer > div {
+            overflow: hidden;
+        }
+
         .faq-item.open .faq-answer {
-            max-height: 320px;
+            grid-template-rows: 1fr;
             opacity: 1;
         }
 
@@ -182,16 +198,16 @@
             </a>
 
             <!-- Enlaces Principales (Escritorio) -->
-            <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-slate-300">
+            <nav aria-label="Navegación Principal" class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-medium text-slate-300">
                 <a href="#inicio" data-section-link="inicio" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Inicio</a>
                 <a href="#servicios" data-section-link="servicios" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Servicios</a>
                 <a href="#cursos" data-section-link="cursos" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Cursos</a>
-                <a href="#galeria" data-section-link="galeria" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Galería De Trabajos</a>
-                <a href="#por-que-elegirnos" data-section-link="por-que-elegirnos" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Por Qué Elegirnos</a>
+                <a href="#galeria" data-section-link="galeria" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Galería</a>
+                <a href="#por-que-elegirnos" data-section-link="por-que-elegirnos" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Elegirnos</a>
                 <a href="#testimonios" data-section-link="testimonios" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Reseñas</a>
-                <a href="#cobertura" data-section-link="cobertura" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Cobertura Y Horarios</a>
-                <a href="#cotizador" data-section-link="cotizador" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Cotizador Rápido</a>
-                <a href="#faq" data-section-link="faq" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Preguntas Frecuentes</a>
+                <a href="#cobertura" data-section-link="cobertura" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Cobertura</a>
+                <a href="#cotizador" data-section-link="cotizador" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">Cotizador</a>
+                <a href="#faq" data-section-link="faq" class="nav-sec-link hover:text-sky-400 transition whitespace-nowrap">FAQ</a>
             </nav>
 
             <!-- Botón Menú Móvil / Tablet -->
@@ -211,7 +227,7 @@
             <a href="#por-que-elegirnos" data-section-link="por-que-elegirnos" onclick="closeMobileMenu()" class="nav-sec-link block px-4 py-2.5 rounded-xl hover:bg-slate-900 hover:text-sky-400 transition">Por Qué Elegirnos</a>
             <a href="#testimonios" data-section-link="testimonios" onclick="closeMobileMenu()" class="nav-sec-link block px-4 py-2.5 rounded-xl hover:bg-slate-900 hover:text-sky-400 transition">Reseñas</a>
             <a href="#cobertura" data-section-link="cobertura" onclick="closeMobileMenu()" class="nav-sec-link block px-4 py-2.5 rounded-xl hover:bg-slate-900 hover:text-sky-400 transition">Cobertura Y Horarios</a>
-            <a href="#cotizador" data-section-link="cotizador" onclick="closeMobileMenu()" class="nav-sec-link block px-4 py-2.5 rounded-xl hover:bg-slate-900 hover:text-sky-400 transition">Cotizador Rápido</a>
+            <a href="#cotizador" data-section-link="cotizador" onclick="closeMobileMenu()" class="nav-sec-link block px-4 py-2.5 rounded-xl hover:bg-slate-900 hover:text-sky-400 transition">Cotizar Servicio O Curso</a>
             <a href="#faq" data-section-link="faq" onclick="closeMobileMenu()" class="nav-sec-link block px-4 py-2.5 rounded-xl hover:bg-slate-900 hover:text-sky-400 transition">Preguntas Frecuentes</a>
         </div>
     </header>
@@ -248,7 +264,7 @@
                     Ver Cursos
                 </a>
                 <a href="#cotizador" data-section-link="cotizador" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base transition">
-                    Ir Al Cotizador Rápido
+                    Ir Al Cotizar Servicio O Curso
                 </a>
                 <a href="#testimonios" data-section-link="testimonios" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-amber-500/35 text-amber-300 font-semibold text-sm sm:text-base inline-flex items-center gap-2 transition">
                     <i class="fa-solid fa-star text-amber-400 text-xs"></i>
@@ -333,19 +349,19 @@
                 <!-- Barra de filtros para Nuestros Servicios -->
                 <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5" id="services-filters">
                     <button type="button" data-service-filter="all" onclick="seleccionarCategoriaServicio('all')"
-                            class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-white transition">
+                            class="srv-filter-btn min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-white transition">
                         Todos (20)
                     </button>
                     <button type="button" data-service-filter="computo" onclick="seleccionarCategoriaServicio('computo')"
-                            class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="srv-filter-btn min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Cómputo Y Soporte
                     </button>
                     <button type="button" data-service-filter="redes-seguridad" onclick="seleccionarCategoriaServicio('redes-seguridad')"
-                            class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="srv-filter-btn min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Redes, CCTV Y Energía
                     </button>
                     <button type="button" data-service-filter="hogar-negocios" onclick="seleccionarCategoriaServicio('hogar-negocios')"
-                            class="srv-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="srv-filter-btn min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Hogar Y Negocios
                     </button>
                 </div>
@@ -365,7 +381,7 @@
                 <!-- 1. Armado De PC -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/armadodepc.jpg" loading="lazy"
+                        <img src="img/armadodepc.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Armado+De+PC'"
                              alt="Armado De PC"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -379,12 +395,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Armado De PC')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Armado De PC', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -395,7 +411,7 @@
                 <!-- 2. Mantenimiento Preventivo Y Correctivo -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/mantenimiento.jpg" loading="lazy"
+                        <img src="img/mantenimiento.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Mantenimiento+De+Computo'"
                              alt="Mantenimiento Preventivo Y Correctivo"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -409,12 +425,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Mantenimiento Preventivo Y Correctivo De Cómputo')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Mantenimiento Preventivo Y Correctivo De Cómputo', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -425,7 +441,7 @@
                 <!-- 3. Reparación (Hardware Y Software) -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/reparacion.jpg" loading="lazy"
+                        <img src="img/reparacion.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Reparacion+(Hardware+Y+Software)'"
                              alt="Reparación (Hardware Y Software)"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -439,12 +455,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Reparación (Hardware Y Software)')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Reparación (Hardware Y Software)', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -455,7 +471,7 @@
                 <!-- 4. Optimización De Sistemas -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/optimizacion.jpg" loading="lazy"
+                        <img src="img/optimizacion.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Optimizacion+De+Sistemas'"
                              alt="Optimización De Sistemas"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -469,12 +485,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Optimización De Sistemas')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Optimización De Sistemas', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -485,7 +501,7 @@
                 <!-- 5. Cámaras CCTV (Analógicas E IP) -->
                 <article data-srv-cat="redes-seguridad" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/cctv.jpg" loading="lazy"
+                        <img src="img/cctv.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Camaras+CCTV+(Analogicas+E+IP)'"
                              alt="Cámaras CCTV (Analógicas E IP)"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -499,12 +515,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Cámaras CCTV (Analógicas E IP)')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Cámaras CCTV (Analógicas E IP)', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -515,7 +531,7 @@
                 <!-- 6. Soporte Y Software Móvil -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/soporte.jpg" loading="lazy"
+                        <img src="img/soporte.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Soporte+Y+Software+Movil'"
                              alt="Soporte Y Software Móvil"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -529,12 +545,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Soporte Y Software Móvil')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Soporte Y Software Móvil', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -545,7 +561,7 @@
                 <!-- 7. Servidores Multimedia (DLNA)(FTP)(SMB) -->
                 <article data-srv-cat="redes-seguridad" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/servidores.jpeg" loading="lazy"
+                        <img src="img/servidores.jpeg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Servidores+Multimedia+(DLNA)'"
                              alt="Servidores Multimedia (DLNA)(FTP)(SMB)"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -559,12 +575,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Servidores Multimedia (DLNA)')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Servidores Multimedia (DLNA)', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -575,7 +591,7 @@
                 <!-- 8. Puntos De Venta (POS) -->
                 <article data-srv-cat="hogar-negocios" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/pos.jpeg" loading="lazy"
+                        <img src="img/pos.jpeg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Puntos+De+Venta+(POS)'"
                              alt="Puntos De Venta (POS)"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -589,12 +605,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Puntos De Venta (POS)')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Puntos De Venta (POS)', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -605,7 +621,7 @@
                 <!-- 9. Redes Wi-Fi Y Cableado Estructurado -->
                 <article data-srv-cat="redes-seguridad" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/cableado.jpg" loading="lazy"
+                        <img src="img/cableado.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Redes+Wi-Fi+Y+Cableado'"
                              alt="Redes Wi-Fi Y Cableado Estructurado"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -619,12 +635,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Redes Wi-Fi Y Cableado Estructurado')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Redes Wi-Fi Y Cableado Estructurado', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -635,7 +651,7 @@
                 <!-- 10. Respaldo Y Recuperación De Datos -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/respaldo.jpg" loading="lazy"
+                        <img src="img/respaldo.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Respaldo+Y+Datos'"
                              alt="Respaldo Y Recuperación De Datos"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -649,12 +665,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Respaldo Y Recuperación De Datos')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Respaldo Y Recuperación De Datos', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -665,7 +681,7 @@
                 <!-- 11. Instalación De Software, Drivers Y Office -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/drivers.jpeg" loading="lazy"
+                        <img src="img/drivers.jpeg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Software,+Drivers+Y+Office'"
                              alt="Instalación De Software, Drivers Y Office"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -679,12 +695,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Instalación De Software, Drivers Y Office')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Instalación De Software, Drivers Y Office', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -695,7 +711,7 @@
                 <!-- 12. Configuración De Impresoras Y Periféricos En Red -->
                 <article data-srv-cat="hogar-negocios" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/impresora.jpg" loading="lazy"
+                        <img src="img/impresora.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Impresoras+Y+Perifericos'"
                              alt="Configuración De Impresoras Y Periféricos En Red"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -709,12 +725,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Configuración De Impresoras Y Periféricos En Red')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Configuración De Impresoras Y Periféricos En Red', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -725,7 +741,7 @@
                 <!-- 13. Asesoría Y Cotización Para Compra De Equipo -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/cotizacion.jpg" loading="lazy"
+                        <img src="img/cotizacion.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Asesoria+Y+Cotizacion'"
                              alt="Asesoría Y Cotización Para Compra De Equipo"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -739,12 +755,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Asesoría Y Cotización Para Compra De Equipo')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Asesoría Y Cotización Para Compra De Equipo', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -755,7 +771,7 @@
                 <!-- 14. Soporte Remoto -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/remoto.jpg" loading="lazy"
+                        <img src="img/remoto.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Soporte+Remoto'"
                              alt="Soporte Remoto"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -769,12 +785,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Soporte Remoto')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Soporte Remoto', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -785,7 +801,7 @@
                 <!-- 15. Seguridad Digital Y Limpieza De Amenazas -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/seguridad.jpg" loading="lazy"
+                        <img src="img/seguridad.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Seguridad+Digital'"
                              alt="Seguridad Digital Y Limpieza De Amenazas"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -799,12 +815,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Seguridad Digital Y Limpieza De Amenazas')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Seguridad Digital Y Limpieza De Amenazas', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -815,7 +831,7 @@
                 <!-- 16. Migración De Equipo Y Clonación De Disco -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/clonacion.jpg" loading="lazy"
+                        <img src="img/clonacion.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Migracion+Y+Clonacion'"
                              alt="Migración De Equipo Y Clonación De Disco"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -829,12 +845,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Migración De Equipo Y Clonación De Disco')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Migración De Equipo Y Clonación De Disco', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -845,7 +861,7 @@
                 <!-- 17. Implementación Y Configuración De Dispositivos Streaming -->
                 <article data-srv-cat="hogar-negocios" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/streaming.jpg" loading="lazy"
+                        <img src="img/streaming.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Dispositivos+De+Streaming'"
                              alt="Implementación Y Configuración De Dispositivos Streaming"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -859,12 +875,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Implementación Y Configuración De Dispositivos Streaming')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Implementación Y Configuración De Dispositivos Streaming', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -875,7 +891,7 @@
                 <!-- 18. Automatización E Iluminación Inteligente -->
                 <article data-srv-cat="hogar-negocios" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/inteligente.jpg" loading="lazy"
+                        <img src="img/inteligente.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Automatizacion+E+Iluminacion'"
                              alt="Automatización E Iluminación Inteligente"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -889,12 +905,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Automatización E Iluminación Inteligente')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Automatización E Iluminación Inteligente', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -905,7 +921,7 @@
                 <!-- 19. Respaldo De Energía (Instalación Y Dimensionamiento De UPS / No-Break) -->
                 <article data-srv-cat="redes-seguridad" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/ups.jpg" loading="lazy"
+                        <img src="img/ups.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Respaldo+De+Energia+UPS'"
                              alt="Respaldo De Energía (Instalación Y Dimensionamiento De UPS / No-Break)"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -919,12 +935,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Respaldo De Energía (Instalación Y Dimensionamiento De UPS / No-Break)')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Respaldo De Energía (Instalación Y Dimensionamiento De UPS / No-Break)', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -935,7 +951,7 @@
                 <!-- 20. Montaje Estructural Y Configuración De Pantallas -->
                 <article data-srv-cat="hogar-negocios" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/pantallas.jpg" loading="lazy"
+                        <img src="img/pantallas.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Montaje+De+Pantallas'"
                              alt="Montaje Estructural Y Configuración De Pantallas"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -949,12 +965,12 @@
                         </div>
                         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="prepararServicioEnCotizador('Montaje Estructural Y Configuración De Pantallas')"
-                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                                 <i class="fa-solid fa-sliders text-[11px]"></i>
                                 <span>Cotizar Aquí</span>
                             </button>
                             <a href="#" onclick="consultarServicio('Montaje Estructural Y Configuración De Pantallas', event)"
-                               class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                               class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                                 <span>WhatsApp</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
                             </a>
@@ -990,7 +1006,7 @@
                     <div class="flex flex-wrap items-center justify-center gap-2.5">
                         <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-semibold">
                             <i class="fa-regular fa-calendar-check text-emerald-400"></i>
-                            <span>Sábados Y Domingos · 2:00 PM</span>
+                            <span>Sábados Y Domingos · 2:00 PM - 4:00 PM</span>
                         </span>
                         <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold">
                             <i class="fa-solid fa-laptop-house text-sky-400"></i>
@@ -1013,9 +1029,6 @@
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-lg">
                                 <i class="fa-solid fa-file-word"></i>
-                            </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                                Sáb y Dom · 2:00 PM
                             </span>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Ofimática Práctica: Word, PowerPoint Y Excel</h3>
@@ -1046,12 +1059,12 @@
 
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
                         <button type="button" onclick="prepararCursoEnCotizador('Curso: Ofimática Práctica (Word, PowerPoint Y Excel)')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                             <i class="fa-solid fa-sliders text-[11px]"></i>
                             <span>Apartar Lugar</span>
                         </button>
                         <a href="#" onclick="consultarCurso('Ofimática Práctica: Word, PowerPoint Y Excel', event)"
-                           class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                             <span>WhatsApp</span>
                             <i class="fa-solid fa-arrow-right text-[11px]"></i>
                         </a>
@@ -1064,9 +1077,6 @@
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg">
                                 <i class="fa-solid fa-table"></i>
-                            </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                                Sáb y Dom · 2:00 PM
                             </span>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Excel Aplicado A Negocios Y Control De Datos</h3>
@@ -1097,12 +1107,12 @@
 
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
                         <button type="button" onclick="prepararCursoEnCotizador('Curso: Excel Aplicado A Negocios Y Control De Datos')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                             <i class="fa-solid fa-sliders text-[11px]"></i>
                             <span>Apartar Lugar</span>
                         </button>
                         <a href="#" onclick="consultarCurso('Excel Aplicado A Negocios Y Control De Datos', event)"
-                           class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                             <span>WhatsApp</span>
                             <i class="fa-solid fa-arrow-right text-[11px]"></i>
                         </a>
@@ -1115,9 +1125,6 @@
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-lg">
                                 <i class="fa-brands fa-windows"></i>
-                            </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                                Sáb y Dom · 2:00 PM
                             </span>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Cómputo Desde Cero Y Uso Seguro De Windows</h3>
@@ -1148,12 +1155,12 @@
 
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
                         <button type="button" onclick="prepararCursoEnCotizador('Curso: Cómputo Desde Cero Y Uso Seguro De Windows')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                             <i class="fa-solid fa-sliders text-[11px]"></i>
                             <span>Apartar Lugar</span>
                         </button>
                         <a href="#" onclick="consultarCurso('Cómputo Desde Cero Y Uso Seguro De Windows', event)"
-                           class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                             <span>WhatsApp</span>
                             <i class="fa-solid fa-arrow-right text-[11px]"></i>
                         </a>
@@ -1166,9 +1173,6 @@
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg">
                                 <i class="fa-solid fa-wifi"></i>
-                            </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                                Sáb y Dom · 2:00 PM
                             </span>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Fundamentos De Redes Wi-Fi Y Hogar Conectado</h3>
@@ -1199,12 +1203,12 @@
 
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
                         <button type="button" onclick="prepararCursoEnCotizador('Curso: Fundamentos De Redes Wi-Fi Y Hogar Conectado')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                             <i class="fa-solid fa-sliders text-[11px]"></i>
                             <span>Apartar Lugar</span>
                         </button>
                         <a href="#" onclick="consultarCurso('Fundamentos De Redes Wi-Fi Y Hogar Conectado', event)"
-                           class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                             <span>WhatsApp</span>
                             <i class="fa-solid fa-arrow-right text-[11px]"></i>
                         </a>
@@ -1217,9 +1221,6 @@
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-lg">
                                 <i class="fa-solid fa-computer"></i>
-                            </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                                Sáb y Dom · 2:00 PM
                             </span>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Mantenimiento Y Armado De PC</h3>
@@ -1250,12 +1251,12 @@
 
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
                         <button type="button" onclick="prepararCursoEnCotizador('Curso: Mantenimiento Y Armado De PC')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                             <i class="fa-solid fa-sliders text-[11px]"></i>
                             <span>Apartar Lugar</span>
                         </button>
                         <a href="#" onclick="consultarCurso('Mantenimiento Y Armado De PC', event)"
-                           class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                             <span>WhatsApp</span>
                             <i class="fa-solid fa-arrow-right text-[11px]"></i>
                         </a>
@@ -1268,9 +1269,6 @@
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400 text-lg">
                                 <i class="fa-solid fa-robot"></i>
-                            </span>
-                            <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                                Sáb y Dom · 2:00 PM
                             </span>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Uso Práctico De Inteligencia Artificial (IA)</h3>
@@ -1301,12 +1299,12 @@
 
                     <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
                         <button type="button" onclick="prepararCursoEnCotizador('Curso: Uso Práctico De Inteligencia Artificial (IA)')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                class="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
                             <i class="fa-solid fa-sliders text-[11px]"></i>
                             <span>Apartar Lugar</span>
                         </button>
                         <a href="#" onclick="consultarCurso('Uso Práctico De Inteligencia Artificial (IA)', event)"
-                           class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
+                           class="min-h-[36px] inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition">
                             <span>WhatsApp</span>
                             <i class="fa-solid fa-arrow-right text-[11px]"></i>
                         </a>
@@ -1334,7 +1332,7 @@
                          data-specs="Elaboración de documentos ejecutivos, presentaciones profesionales y hojas de cálculo con ejercicios guiados en tiempo real."
                          class="course-gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition flex flex-col">
                         <div class="relative h-44 overflow-hidden bg-slate-800 shrink-0">
-                            <img src="img/curso1.jpg" loading="lazy"
+                            <img src="img/curso1.jpg" loading="lazy" decoding="async"
                                  onerror="this.src='https://placehold.co/600x450/0f172a/10b981?text=Curso+Ofimatica+Practica'"
                                  alt="Clase práctica de Ofimática: Word, PowerPoint y Excel"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1362,7 +1360,7 @@
                          data-specs="Diseño de plantillas de inventario, control de entradas/salidas, fórmulas de búsqueda y reportes dinámicos."
                          class="course-gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition flex flex-col">
                         <div class="relative h-44 overflow-hidden bg-slate-800 shrink-0">
-                            <img src="img/curso2.jpg" loading="lazy"
+                            <img src="img/curso2.jpg" loading="lazy" decoding="async"
                                  onerror="this.src='https://placehold.co/600x450/0f172a/10b981?text=Curso+Excel+Negocios'"
                                  alt="Estudiantes trabajando en Excel Aplicado a Negocios"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1390,7 +1388,7 @@
                          data-specs="Organización de archivos, copias de respaldo, uso seguro de navegador y prevención de amenazas."
                          class="course-gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition flex flex-col">
                         <div class="relative h-44 overflow-hidden bg-slate-800 shrink-0">
-                            <img src="img/curso3.jpg" loading="lazy"
+                            <img src="img/curso3.jpg" loading="lazy" decoding="async"
                                  onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=Curso+Computo+Desde+Cero'"
                                  alt="Asesoría de Cómputo Desde Cero y Windows"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1418,7 +1416,7 @@
                          data-specs="Configuración de routers, bandas 2.4/5 GHz, seguridad inalámbrica y conexión de dispositivos inteligentes."
                          class="course-gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition flex flex-col">
                         <div class="relative h-44 overflow-hidden bg-slate-800 shrink-0">
-                            <img src="img/curso4.jpg" loading="lazy"
+                            <img src="img/curso4.jpg" loading="lazy" decoding="async"
                                  onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=Curso+Redes+Wi-Fi'"
                                  alt="Práctica de Redes Wi-Fi y Hogar Conectado"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1446,7 +1444,7 @@
                          data-specs="Reconocimiento de hardware interno, limpieza preventiva segura, aplicación de pasta térmica y ensamble."
                          class="course-gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition flex flex-col">
                         <div class="relative h-44 overflow-hidden bg-slate-800 shrink-0">
-                            <img src="img/curso5.jpg" loading="lazy"
+                            <img src="img/curso5.jpg" loading="lazy" decoding="async"
                                  onerror="this.src='https://placehold.co/600x450/0f172a/f59e0b?text=Curso+Armado+De+PC'"
                                  alt="Taller práctico de Mantenimiento y Armado de PC con estudiantes"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1474,7 +1472,7 @@
                          data-specs="Redacción de prompts efectivos, síntesis de información, apoyo en tareas de oficina y uso responsable de IA."
                          class="course-gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-violet-500/50 transition flex flex-col">
                         <div class="relative h-44 overflow-hidden bg-slate-800 shrink-0">
-                            <img src="img/curso6.jpg" loading="lazy"
+                            <img src="img/curso6.jpg" loading="lazy" decoding="async"
                                  onerror="this.src='https://placehold.co/600x450/0f172a/8b5cf6?text=Curso+Inteligencia+Artificial'"
                                  alt="Práctica de Uso de Inteligencia Artificial (IA)"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1515,31 +1513,31 @@
                 <!-- Filtros con conteo -->
                 <div class="flex flex-wrap items-center justify-center gap-2.5" id="gallery-filters">
                     <button type="button" data-filter="all"
-                            class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-white transition">
+                            class="filter-btn min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-white transition">
                         Todos (6)
                     </button>
                     <button type="button" data-filter="pc"
-                            class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="filter-btn min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         PCs Armadas (1)
                     </button>
                     <button type="button" data-filter="mantenimiento"
-                            class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="filter-btn min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Mantenimientos (1)
                     </button>
                     <button type="button" data-filter="cctv"
-                            class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="filter-btn min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Cámaras CCTV (1)
                     </button>
                     <button type="button" data-filter="redes-dlna"
-                            class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="filter-btn min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Redes Y DLNA (1)
                     </button>
                     <button type="button" data-filter="pos"
-                            class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="filter-btn min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Puntos De Venta (POS) (1)
                     </button>
                     <button type="button" data-filter="reparacion"
-                            class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            class="filter-btn min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
                         Reparación (1)
                     </button>
                 </div>
@@ -1555,7 +1553,7 @@
                      data-specs="Ensamble completo, flujo de aire optimizado, cableado ordenado, pruebas de estrés y Windows optimizado."
                      class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition flex flex-col">
                     <div class="relative h-52 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/pcusuarios.jpg" loading="lazy"
+                        <img src="img/pcusuarios.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=PC+Armada+A+Medida'"
                              alt="PC De Escritorio Gaming"
                              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1584,7 +1582,7 @@
                      data-specs="Limpieza interna de disipadores y ventiladores, retiro de polvo, cambio de pasta térmica y corrección de fallas."
                      class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition flex flex-col">
                     <div class="relative h-52 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/mantenimientousuarios.jpg" loading="lazy"
+                        <img src="img/mantenimientousuarios.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=Mantenimiento+Preventivo+Y+Correctivo'"
                              alt="Mantenimiento Preventivo Y Correctivo"
                              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1613,7 +1611,7 @@
                      data-specs="Montaje de cámaras, canalización limpia, grabación continua y configuración de app móvil para monitoreo remoto."
                      class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition flex flex-col">
                     <div class="relative h-52 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/camarasusuarios.jpg" loading="lazy"
+                        <img src="img/camarasusuarios.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=Instalacion+CCTV'"
                              alt="Instalación CCTV Analógica E IP"
                              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1642,7 +1640,7 @@
                      data-specs="Configuración de routers, puntos de acceso, IP estática y servidor multimedia local para Smart TV."
                      class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition flex flex-col">
                     <div class="relative h-52 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/redesusuarios.jpg" loading="lazy"
+                        <img src="img/redesusuarios.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=Redes+Y+DLNA'"
                              alt="Infraestructura De Red Y Servidor DLNA"
                              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1671,7 +1669,7 @@
                      data-specs="Puesta en marcha de software de caja e inventarios, integración de lectores de códigos de barras, cajón de dinero e impresoras térmicas."
                      class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition flex flex-col">
                     <div class="relative h-52 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/posusuarios.jpg" loading="lazy"
+                        <img src="img/posusuarios.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=Puntos+De+Venta+POS'"
                              alt="Implementación De Punto De Venta (POS)"
                              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1700,7 +1698,7 @@
                      data-specs="Reemplazo de piezas, mejoras de memoria o SSD, formateo, respaldo de información e instalación de programas para dejar el equipo estable y funcional."
                      class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition flex flex-col">
                     <div class="relative h-52 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/reparacionusuarios.jpg" loading="lazy"
+                        <img src="img/reparacionusuarios.jpg" loading="lazy" decoding="async"
                              onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=Reparacion+De+Equipos'"
                              alt="Reparación De Equipos"
                              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
@@ -1864,14 +1862,14 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="rev-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre O Negocio</label>
-                        <input type="text" id="rev-name" required placeholder="Ej. Taller Mecánico López"
-                               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400">
+                        <input type="text" id="rev-name" required autocapitalize="words" placeholder="Ej. Taller Mecánico López"
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400">
                     </div>
                     <div>
                         <label for="rev-location" class="block text-xs font-semibold text-slate-300 mb-1.5">Localidad</label>
-                        <input type="text" id="rev-location" required placeholder="Ej. Tecomán, Colima"
+                        <input type="text" id="rev-location" required autocapitalize="words" placeholder="Ej. Tecomán, Colima"
                                onblur="aplicarAcentosLocalidad(this)"
-                               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400">
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400">
                         <p class="text-[11px] text-slate-400 mt-1"></p>
                     </div>
                 </div>
@@ -1880,7 +1878,7 @@
                     <div>
                         <label for="rev-service" class="block text-xs font-semibold text-slate-300 mb-1.5">Servicio O Curso Realizado</label>
                         <select id="rev-service" onchange="toggleOtroServicioInput()"
-                                class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400">
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400">
                             <option value="" selected>Selecciona un servicio o curso...</option>
                             <option value="Armado De PC">Armado De PC</option>
                             <option value="Mantenimiento Preventivo Y Correctivo De Cómputo">Mantenimiento Preventivo Y Correctivo De Cómputo</option>
@@ -1910,8 +1908,8 @@
                             <option value="Curso: Uso Práctico De Inteligencia Artificial (IA)">Curso: Uso Práctico De Inteligencia Artificial (IA)</option>
                             <option value="Otro">Otro servicio o curso...</option>
                         </select>
-                        <input type="text" id="rev-service-custom" placeholder="Escribe el servicio o curso realizado..."
-                               class="hidden mt-2 w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400">
+                        <input type="text" id="rev-service-custom" autocapitalize="sentences" placeholder="Escribe el servicio o curso realizado..."
+                               class="hidden mt-2 w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400">
                     </div>
 
                     <div>
@@ -1929,9 +1927,12 @@
                 </div>
 
                 <div>
-                    <label for="rev-comment" class="block text-xs font-semibold text-slate-300 mb-1.5">Comentario</label>
-                    <textarea id="rev-comment" rows="3" required placeholder="Cuéntanos cómo quedó tu equipo, red, cámara, sistema o curso..."
-                              class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400"></textarea>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <label for="rev-comment" class="block text-xs font-semibold text-slate-300">Comentario</label>
+                        <span id="rev-comment-counter" class="text-[11px] text-slate-400">0 caracteres</span>
+                    </div>
+                    <textarea id="rev-comment" rows="3" required autocapitalize="sentences" placeholder="Cuéntanos cómo quedó tu equipo, red, cámara, sistema o curso..."
+                              class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400"></textarea>
                 </div>
 
                 <div id="review-feedback" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs"></div>
@@ -2046,7 +2047,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center">
                 <span class="text-emerald-400 font-semibold text-xs sm:text-sm uppercase tracking-wider mb-3">Solicitud Directa</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white text-center mb-4">Cotizador Rápido</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white text-center mb-4">Cotizar Servicio O Curso</h2>
                 <p class="text-slate-400 text-center text-sm sm:text-base">
                     Completa estos datos y se preparará tu mensaje listo para enviar por WhatsApp o copiar.
                 </p>
@@ -2057,15 +2058,15 @@
                     <!-- Nombre Del Cliente -->
                     <div>
                         <label for="quote-name" class="block text-sm font-semibold text-white mb-2">Tu Nombre</label>
-                        <input type="text" id="quote-name" placeholder="Ej. Carlos López"
-                               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
+                        <input type="text" id="quote-name" autocapitalize="words" placeholder="Ej. Carlos López"
+                               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-sky-400 transition">
                     </div>
 
                     <!-- Servicio O Curso Requerido -->
                     <div>
                         <label for="quote-service" class="block text-sm font-semibold text-white mb-2">Servicio O Curso Requerido</label>
                         <select id="quote-service" onchange="actualizarVistaPreviaCotizacion()"
-                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white focus:outline-none focus:border-sky-400 transition">
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400 transition">
                             <option value="" selected>Selecciona un servicio o curso...</option>
                             <option value="Armado De PC">Armado De PC</option>
                             <option value="Mantenimiento Preventivo Y Correctivo De Cómputo">Mantenimiento Preventivo Y Correctivo De Cómputo</option>
@@ -2102,7 +2103,7 @@
                     <div>
                         <label for="quote-modality" class="block text-sm font-semibold text-white mb-2">Modalidad De Atención / Curso</label>
                         <select id="quote-modality" onchange="actualizarVistaPreviaCotizacion()"
-                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white focus:outline-none focus:border-sky-400 transition">
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400 transition">
                             <option value="" selected>Selecciona una modalidad...</option>
                             <option value="A Domicilio">A Domicilio</option>
                             <option value="En Taller">En Taller</option>
@@ -2115,7 +2116,7 @@
                     <div>
                         <label for="quote-urgency" class="block text-sm font-semibold text-white mb-2">Urgencia</label>
                         <select id="quote-urgency" onchange="actualizarVistaPreviaCotizacion()"
-                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white focus:outline-none focus:border-sky-400 transition">
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400 transition">
                             <option value="" selected>Selecciona la urgencia...</option>
                             <option value="Lo antes posible">Lo antes posible</option>
                             <option value="Esta semana">Esta semana</option>
@@ -2130,7 +2131,7 @@
                     <div>
                         <label for="quote-location-select" class="block text-sm font-semibold text-white mb-2">Localidad Principal</label>
                         <select id="quote-location-select" onchange="syncLocationInput(); actualizarVistaPreviaCotizacion();"
-                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white focus:outline-none focus:border-sky-400 transition">
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400 transition">
                             <option value="" selected>Selecciona una localidad...</option>
                             <option value="Tecomán">Tecomán</option>
                             <option value="Colima">Colima</option>
@@ -2144,18 +2145,21 @@
 
                     <div>
                         <label for="quote-location" class="block text-sm font-semibold text-white mb-2">Especificar Localidad O Colonia</label>
-                        <input type="text" id="quote-location" value="" placeholder="Ej. Tecomán, Colima, Caleras, Madrid, Armería, Manzanillo..."
+                        <input type="text" id="quote-location" value="" autocapitalize="words" placeholder="Ej. Tecomán, Colima, Caleras, Madrid, Armería, Manzanillo..."
                                onblur="aplicarAcentosLocalidad(this); actualizarVistaPreviaCotizacion();"
-                               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
+                               class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-sky-400 transition">
                     </div>
                 </div>
 
                 <!-- Detalles Del Requerimiento -->
                 <div>
-                    <label for="quote-details" class="block text-sm font-semibold text-white mb-2">Detalles Del Problema, Curso O Requerimiento</label>
-                    <textarea id="quote-details" rows="4" required
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <label for="quote-details" class="block text-sm font-semibold text-white">Detalles Del Problema, Curso O Requerimiento</label>
+                        <span id="quote-details-counter" class="text-[11px] text-slate-400">0 caracteres</span>
+                    </div>
+                    <textarea id="quote-details" rows="4" required autocapitalize="sentences"
                               placeholder="Describe brevemente lo que necesitas: modelo de PC o teléfono, cantidad de cámaras, tipo de negocio para punto de venta, curso y modalidad (presencial o en línea)..."
-                              class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition"></textarea>
+                              class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-sky-400 transition"></textarea>
                 </div>
 
                 <!-- Vista previa en vivo del mensaje -->
@@ -2170,21 +2174,26 @@
                 <!-- Aviso En Pantalla -->
                 <div id="quote-feedback" class="hidden px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm"></div>
 
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-3 border-t border-slate-800/70">
                     <a href="tel:+523131181130"
-                       class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-sky-400 transition">
-                        <i class="fa-solid fa-phone text-emerald-400"></i>
-                        <span>Llamar al 313 118 1130</span>
+                       class="h-11 px-4 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 inline-flex items-center justify-center md:justify-start gap-2 text-xs sm:text-sm font-semibold text-slate-200 hover:text-sky-400 whitespace-nowrap shrink-0 transition">
+                        <i class="fa-solid fa-phone text-emerald-400 shrink-0"></i>
+                        <span class="whitespace-nowrap">Llamar al 313 118 1130</span>
                     </a>
-                    <div class="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full md:w-auto">
+                        <button type="button" onclick="limpiarFormularioCotizador()"
+                                class="h-11 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-xs sm:text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-rotate-left text-slate-400 shrink-0"></i>
+                            <span>Limpiar</span>
+                        </button>
                         <button type="button" id="copy-quote-btn" onclick="copiarMensajeCotizacion()"
-                                class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm inline-flex items-center justify-center gap-2 transition">
-                            <i class="fa-regular fa-copy text-sky-400"></i>
+                                class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 transition">
+                            <i class="fa-regular fa-copy text-sky-400 shrink-0"></i>
                             <span id="copy-quote-text">Copiar Mensaje</span>
                         </button>
                         <button type="submit"
-                                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-600 hover:from-sky-400 hover:to-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 transition">
-                            Preparar Cotización En WhatsApp
+                                class="h-11 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-600 hover:from-sky-400 hover:to-emerald-500 text-white font-bold text-xs sm:text-sm whitespace-nowrap inline-flex items-center justify-center shadow-lg shadow-sky-500/25 transition">
+                            <span>Cotizar Por WhatsApp</span>
                         </button>
                     </div>
                 </div>
@@ -2210,11 +2219,9 @@
                         <span>¿En Qué Horario, Modalidad Y Cupo Se Imparten Los Cursos?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
-                            Los cursos se imparten los sábados y domingos de 2:00 PM a 4:00 PM, en modalidad presencial o en línea en vivo, con grupos reducidos de 6 a 8 alumnos según el curso para garantizar atención personalizada.
-                        </p>
-                    </div>
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                            Los cursos se imparten los sábados y domingos de 2:00 PM a 4:00 PM, en modalidad presencial o en línea en vivo, con grupos reducidos de 5 alumnos por curso para garantizar atención personalizada.
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 2 -->
@@ -2224,11 +2231,9 @@
                         <span>¿En Qué Localidades Ofrecen Soluciones?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
                             Brindamos atención y programación de proyectos en Tecomán, Colima, Caleras, Madrid, Armería y Manzanillo.
-                        </p>
-                    </div>
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 3 -->
@@ -2238,11 +2243,9 @@
                         <span>¿Realizan Mantenimiento Preventivo Y Correctivo, Respaldo De Datos Y Redes?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
                             Sí. Atendemos mantenimiento preventivo y correctivo de cómputo, migración, respaldo o recuperación de datos, configuración de redes Wi-Fi, cableado estructurado, impresoras en red y soporte remoto.
-                        </p>
-                    </div>
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 4 -->
@@ -2252,11 +2255,9 @@
                         <span>¿Cómo Funciona El Servidor DLNA Para Películas, Los Puntos De Venta Y La Duración De Los Cursos?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
                             Configuramos un servidor DLNA en tu red local para que puedas ver tus películas y series en televisores compatibles dentro de casa, desarrollamos e implementamos puntos de venta adaptados a tu negocio, y cada curso tiene una duración de 1 mes en el horario de fin de semana (presencial o en línea).
-                        </p>
-                    </div>
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 5 -->
@@ -2266,11 +2267,9 @@
                         <span>¿Ofrecen Asesoría Para Comprar Equipo Y Soporte Móvil?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
                             Sí. Te asesoramos para elegir el equipo adecuado según tu presupuesto y uso real, además de atender cámaras CCTV analógicas/IP y eliminación de anuncios/virus o activación de líneas en teléfonos.
-                        </p>
-                    </div>
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 6 -->
@@ -2280,11 +2279,9 @@
                         <span>¿Se Pierden Mis Archivos Si Formatean O Reparan Mi Equipo?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
                             Antes de reinstalar el sistema o intervenir el disco, evaluamos el estado del almacenamiento y respaldamos tu información importante para evitar pérdidas innecesarias.
-                        </p>
-                    </div>
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 7 -->
@@ -2294,11 +2291,9 @@
                         <span>¿Cuánto Tarda El Diagnóstico Y La Entrega De Un Equipo?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
                             El diagnóstico inicial suele completarse en pocas horas o el mismo día según el tipo de falla; los tiempos de reparación o armado dependen de si se requieren piezas, respaldos grandes o configuraciones de red.
-                        </p>
-                    </div>
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 8 -->
@@ -2308,11 +2303,9 @@
                         <span>¿Cuentan Con Garantía En Las Reparaciones E Instalaciones?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
                             Sí, respaldamos nuestro trabajo con garantía en la mano de obra y configuración realizada, además de la garantía del fabricante cuando se instalan piezas o equipos nuevos.
-                        </p>
-                    </div>
+                        </p></div></div>
                 </div>
 
                 <!-- Pregunta 9 -->
@@ -2322,11 +2315,9 @@
                         <span>¿Cómo Puedo Pedir Una Cotización O Apartar Lugar En Un Curso?</span>
                         <i class="fa-solid fa-chevron-down faq-chevron text-sky-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-answer px-6">
-                        <p class="pb-5 text-slate-400 text-sm leading-relaxed">
-                            Puedes usar el cotizador rápido de la página o escribirnos por WhatsApp indicando el servicio, equipo o curso (presencial o en línea) que deseas para confirmar disponibilidad y darte atención directa.
-                        </p>
-                    </div>
+                    <div class="faq-answer px-6"><div><p class="pb-5 text-slate-400 text-sm leading-relaxed">
+                            Puedes usar el cotizar servicio o curso de la página o escribirnos por WhatsApp indicando el servicio, equipo o curso (presencial o en línea) que deseas para confirmar disponibilidad y darte atención directa.
+                        </p></div></div>
                 </div>
 
             </div>
@@ -2441,18 +2432,18 @@
                 </button>
             </div>
 
-            <div class="p-5 sm:p-6 bg-slate-900 border-t border-slate-800 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-3">
-                        <span id="lightbox-cat" class="text-xs font-bold uppercase tracking-wider text-sky-400"></span>
-                        <span id="lightbox-position" class="text-xs text-slate-400 font-medium"></span>
+            <div class="p-4 sm:p-6 bg-slate-900 border-t border-slate-800 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span id="lightbox-cat" class="text-xs font-bold uppercase tracking-wider text-sky-400 truncate"></span>
+                        <span id="lightbox-position" class="text-xs text-slate-400 font-medium whitespace-nowrap shrink-0"></span>
                     </div>
                     <button type="button" id="lightbox-cta-btn" onclick="consultarDesdeLightbox()"
-                            class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition">
+                            class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition">
                         Cotizar Trabajo Similar
                     </button>
                 </div>
-                <h3 id="lightbox-title" class="text-white font-bold text-lg sm:text-xl"></h3>
+                <h3 id="lightbox-title" class="text-white font-bold text-lg sm:text-xl leading-snug"></h3>
                 <p id="lightbox-specs" class="text-slate-300 text-sm leading-relaxed"></p>
             </div>
         </div>
@@ -2489,29 +2480,17 @@
 
         const ACENTOS_LOCALIDAD = {
             "tecoman": "Tecomán",
-            "tecomán": "Tecomán",
             "armeria": "Armería",
-            "armería": "Armería",
             "coquimatlan": "Coquimatlán",
-            "coquimatlán": "Coquimatlán",
             "cuauhtemoc": "Cuauhtémoc",
-            "cuauhtémoc": "Cuauhtémoc",
             "ixtlahuacan": "Ixtlahuacán",
-            "ixtlahuacán": "Ixtlahuacán",
             "minatitlan": "Minatitlán",
-            "minatitlán": "Minatitlán",
             "villa de alvarez": "Villa de Álvarez",
-            "villa de álvarez": "Villa de Álvarez",
             "mexico": "México",
-            "méxico": "México",
             "leon": "León",
-            "león": "León",
             "merida": "Mérida",
-            "mérida": "Mérida",
             "queretaro": "Querétaro",
-            "querétaro": "Querétaro",
-            "san luis potosi": "San Luis Potosí",
-            "san luis potosí": "San Luis Potosí"
+            "san luis potosi": "San Luis Potosí"
         };
 
         const SECCIONES_VALIDAS = [
@@ -2552,6 +2531,13 @@
             if (desplazar) {
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
+            setTimeout(() => {
+                const btn = document.getElementById("scroll-top-btn");
+                if (btn && window.scrollY <= 360) {
+                    btn.classList.add("opacity-0", "pointer-events-none");
+                    btn.classList.remove("opacity-100");
+                }
+            }, 80);
         }
 
         let listaResenas = [...RESENAS_INICIALES];
@@ -2653,7 +2639,7 @@
             const limpio = String(valor || "").replace(/\s+/g, " ").trim();
             if (!limpio) return "";
 
-            const claveCompleta = limpio.toLowerCase();
+            const claveCompleta = normalizarTexto(limpio);
             if (ACENTOS_LOCALIDAD[claveCompleta]) {
                 return ACENTOS_LOCALIDAD[claveCompleta];
             }
@@ -2664,13 +2650,15 @@
                 .split(",")
                 .map((parte) => {
                     const p = parte.trim().toLowerCase();
+                    const pNorm = normalizarTexto(p);
                     if (!p) return "";
-                    if (ACENTOS_LOCALIDAD[p]) return ACENTOS_LOCALIDAD[p];
+                    if (ACENTOS_LOCALIDAD[pNorm]) return ACENTOS_LOCALIDAD[pNorm];
 
                     return p
                         .split(" ")
                         .map((palabra, idx) => {
-                            if (ACENTOS_LOCALIDAD[palabra]) return ACENTOS_LOCALIDAD[palabra];
+                            const palabraNorm = normalizarTexto(palabra);
+                            if (ACENTOS_LOCALIDAD[palabraNorm]) return ACENTOS_LOCALIDAD[palabraNorm];
                             if (idx > 0 && conectores.has(palabra)) return palabra;
                             return palabra.charAt(0).toUpperCase() + palabra.slice(1);
                         })
@@ -2940,7 +2928,13 @@
                 const resp = await fetch(GOOGLE_SCRIPT_URL);
                 const data = await resp.json();
                 if (data && data.ok && Array.isArray(data.resenas) && data.resenas.length > 0) {
-                    listaResenas = [...data.resenas, ...RESENAS_INICIALES];
+                    const clavesSheet = new Set(
+                        data.resenas.map((r) => `${normalizarTexto(r.nombre)}|${normalizarTexto(r.comentario)}`)
+                    );
+                    const inicialesSinDuplicar = RESENAS_INICIALES.filter(
+                        (r) => !clavesSheet.has(`${normalizarTexto(r.nombre)}|${normalizarTexto(r.comentario)}`)
+                    );
+                    listaResenas = [...data.resenas, ...inicialesSinDuplicar];
                     inicioCarrusel = 0;
                     renderizarResenas();
                 }
@@ -3115,9 +3109,7 @@
             actualizarVistaPreviaCotizacion();
             mostrarSeccion("cotizador", true, true);
 
-            if (detailsInput) {
-                setTimeout(() => detailsInput.focus(), 250);
-            }
+            // No enfocar el textarea automáticamente para evitar que se abra el teclado en teléfonos
         }
 
         function consultarCurso(courseName, event) {
@@ -3154,9 +3146,7 @@
             actualizarVistaPreviaCotizacion();
             mostrarSeccion("cotizador", true, true);
 
-            if (detailsInput) {
-                setTimeout(() => detailsInput.focus(), 250);
-            }
+            // No enfocar el textarea automáticamente para evitar que se abra el teclado en teléfonos
         }
 
         function consultarDesdeLightbox() {
@@ -3217,6 +3207,18 @@
             if (!previewEl) return;
             const { message } = construirMensajeCotizacion(true);
             previewEl.textContent = message || "";
+        }
+
+        function limpiarFormularioCotizador() {
+            const form = document.getElementById("quote-form");
+            const feedbackBox = document.getElementById("quote-feedback");
+            if (form) form.reset();
+            if (feedbackBox) {
+                feedbackBox.textContent = "";
+                feedbackBox.classList.add("hidden");
+            }
+            actualizarVistaPreviaCotizacion();
+            actualizarContadoresTexto();
         }
 
         function copiarMensajeCotizacion() {
@@ -3365,6 +3367,22 @@
             if (modal) modal.classList.add("hidden");
         }
 
+        function actualizarContadoresTexto() {
+            const qDetails = document.getElementById("quote-details");
+            const qCounter = document.getElementById("quote-details-counter");
+            if (qDetails && qCounter) {
+                const len = qDetails.value.length;
+                qCounter.textContent = `${len} ${len === 1 ? "carácter" : "caracteres"}`;
+            }
+
+            const rComment = document.getElementById("rev-comment");
+            const rCounter = document.getElementById("rev-comment-counter");
+            if (rComment && rCounter) {
+                const len = rComment.value.length;
+                rCounter.textContent = `${len} ${len === 1 ? "carácter" : "caracteres"}`;
+            }
+        }
+
         function toggleFaq(buttonEl) {
             const item = buttonEl.closest(".faq-item");
             if (!item) return;
@@ -3438,17 +3456,47 @@
                     });
                 });
 
+                // Contadores de texto en tiempo real y gesto deslizar (swipe) en Lightbox
+                const qDetailsEl = document.getElementById("quote-details");
+                const rCommentEl = document.getElementById("rev-comment");
+                if (qDetailsEl) qDetailsEl.addEventListener("input", actualizarContadoresTexto);
+                if (rCommentEl) rCommentEl.addEventListener("input", actualizarContadoresTexto);
+                actualizarContadoresTexto();
+
+                const lightboxModalEl = document.getElementById("lightbox-modal");
+                let touchStartX = 0;
+                let touchStartY = 0;
+                if (lightboxModalEl) {
+                    lightboxModalEl.addEventListener("touchstart", (e) => {
+                        if (!e.touches || !e.touches.length) return;
+                        touchStartX = e.touches[0].clientX;
+                        touchStartY = e.touches[0].clientY;
+                    }, { passive: true });
+
+                    lightboxModalEl.addEventListener("touchend", (e) => {
+                        if (!e.changedTouches || !e.changedTouches.length) return;
+                        const dx = e.changedTouches[0].clientX - touchStartX;
+                        const dy = e.changedTouches[0].clientY - touchStartY;
+                        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                            navegarLightbox(dx < 0 ? 1 : -1);
+                        }
+                    }, { passive: true });
+                }
+
                 const scrollTopBtn = document.getElementById("scroll-top-btn");
-                window.addEventListener("scroll", () => {
+                const actualizarBotonSubir = () => {
                     if (!scrollTopBtn) return;
-                    if (window.scrollY > 360) {
+                    const tieneScrollLargo = document.documentElement.scrollHeight > window.innerHeight + 300;
+                    if (tieneScrollLargo && window.scrollY > 360) {
                         scrollTopBtn.classList.remove("opacity-0", "pointer-events-none");
                         scrollTopBtn.classList.add("opacity-100");
                     } else {
                         scrollTopBtn.classList.add("opacity-0", "pointer-events-none");
                         scrollTopBtn.classList.remove("opacity-100");
                     }
-                });
+                };
+                window.addEventListener("scroll", actualizarBotonSubir);
+                window.addEventListener("resize", actualizarBotonSubir);
 
                 document.addEventListener("keydown", (e) => {
                     const lightboxOpen = !document.getElementById("lightbox-modal").classList.contains("hidden");
