@@ -384,7 +384,7 @@
                 <!-- 1. Armado De PC -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/armadodepc.jpg" loading="lazy" decoding="async"
+                        <img src="img/armadodepc.jpg" loading="eager" decoding="async"
                              onerror="aplicarFallbackImagen(this, this.alt)"
                              alt="Armado De PC"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -414,7 +414,7 @@
                 <!-- 2. Mantenimiento Preventivo Y Correctivo -->
                 <article data-srv-cat="computo" class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-48 overflow-hidden bg-slate-800 shrink-0">
-                        <img src="img/mantenimiento.jpg" loading="lazy" decoding="async"
+                        <img src="img/mantenimiento.jpg" loading="eager" decoding="async"
                              onerror="aplicarFallbackImagen(this, this.alt)"
                              alt="Mantenimiento Preventivo Y Correctivo"
                              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500">
@@ -1023,7 +1023,7 @@
                 </div>
             </div>
 
-            <!-- Tarjetas de los 5 Cursos -->
+            <!-- Tarjetas de los 6 Cursos -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
 
                 <!-- Curso 1: Ofimática Práctica (Word, PowerPoint Y Excel) -->
@@ -1316,7 +1316,7 @@
 
             </div>
 
-            <!-- Subsección: Galería de 5 Evidencias con Estudiantes en los Cursos -->
+            <!-- Subsección: Galería de Evidencias con Estudiantes en los Cursos -->
             <div class="pt-12 border-t border-slate-800/80">
                 <div class="text-center max-w-2xl mx-auto mb-10 flex flex-col items-center">
                     <span class="text-sky-400 font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">Talleres Prácticos</span>
@@ -1938,7 +1938,7 @@
                               class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400"></textarea>
                 </div>
 
-                <div id="review-feedback" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs"></div>
+                <div id="review-feedback" role="status" aria-live="polite" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs"></div>
 
                 <div class="flex justify-end gap-3">
                     <button type="button" onclick="toggleReviewForm()"
@@ -2183,7 +2183,7 @@
                 </div>
 
                 <!-- Aviso En Pantalla -->
-                <div id="quote-feedback" class="hidden px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm"></div>
+                <div id="quote-feedback" role="alert" aria-live="polite" class="hidden px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm"></div>
 
                 <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-3 border-t border-slate-800/70">
                     <a href="tel:+523131181130"
@@ -2417,13 +2417,13 @@
     </div>
 
     <!-- =========================================================================
-         MODAL LIGHTBOX CON NAVEGACIÓN ANTERIOR / SIGUIENTE
+         MODAL LIGHTBOX CON NAVEGACIÓN ANTERIOR / SIGUIENTE Y ACCESIBILIDAD
          ========================================================================= -->
-    <div id="lightbox-modal" onclick="closeLightbox()"
+    <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" tabindex="-1" onclick="closeLightbox()"
          class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()"
              class="relative max-w-3xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
-            <button type="button" onclick="closeLightbox()" aria-label="Cerrar Vista Ampliada"
+            <button type="button" id="lightbox-close-btn" onclick="closeLightbox()" aria-label="Cerrar Vista Ampliada"
                     class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-slate-950/85 text-white hover:bg-rose-600 flex items-center justify-center text-xl transition">
                 ×
             </button>
@@ -2465,7 +2465,7 @@
          SCRIPT PRINCIPAL
          ========================================================================= -->
     <script>
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw3an-kUfuGYVLAowWZByqGze8JNR4Src4NwL9n9zJJmeAGu-las-cJ3DbAaujw53_/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyJlYq1tcmfegeyTQ-yXjlgrKFG9GknPJmeckAf2yonjcmD2QiqLePB7zFiGlq3APwR/exec";
         const RESENAS_INICIALES = [
             {
                 nombre: "Cliente De Armado Y Optimización",
@@ -2543,13 +2543,7 @@
             if (desplazar) {
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
-            setTimeout(() => {
-                const btn = document.getElementById("scroll-top-btn");
-                if (btn && window.scrollY <= 360) {
-                    btn.classList.add("opacity-0", "pointer-events-none");
-                    btn.classList.remove("opacity-100");
-                }
-            }, 80);
+            setTimeout(actualizarBotonSubir, 80);
         }
 
         let listaResenas = [...RESENAS_INICIALES];
@@ -2565,10 +2559,11 @@
         let categoriaServicioActual = "all";
         const TOTAL_SERVICIOS = 20;
 
-        // Estado de navegación del Lightbox
+        // Estado de navegación y foco del Lightbox
         let itemsLightboxActivos = [];
         let indiceLightboxActual = 0;
         let lightboxEsCurso = false;
+        let disparadorLightbox = null;
 
         function normalizarTexto(texto) {
             return String(texto || "")
@@ -2802,8 +2797,12 @@
 
             if (total === 0) {
                 contenedor.innerHTML = `
-                    <div class="md:col-span-3 glass-card p-8 rounded-2xl text-center text-slate-400 text-sm">
-                        Aún no hay reseñas aprobadas en esta categoría. ¡Sé el primero en compartir tu experiencia!
+                    <div class="md:col-span-3 glass-card p-8 rounded-2xl text-center text-slate-400 text-sm space-y-4">
+                        <p class="text-center">Aún no hay reseñas aprobadas en este filtro. ¡Sé el primero en compartir tu experiencia!</p>
+                        <button type="button" onclick="filtrarResenas('all')"
+                                class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition">
+                            Ver todas las reseñas
+                        </button>
                     </div>
                 `;
                 if (indicador) indicador.textContent = "0 reseñas en este filtro";
@@ -3038,8 +3037,6 @@
 
         const NUMERO_WHATSAPP = "523131181130";
 
-        let currentLightboxTitle = "";
-
         function buildWhatsAppUrl(message) {
             const cleanNumber = String(NUMERO_WHATSAPP).replace(/\D/g, "");
             return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
@@ -3105,7 +3102,6 @@
         function prepararServicioEnCotizador(serviceName) {
             const serviceSelect = document.getElementById("quote-service");
             const modalitySelect = document.getElementById("quote-modality");
-            const detailsInput = document.getElementById("quote-details");
 
             if (serviceSelect) {
                 const optionExists = Array.from(serviceSelect.options).some((opt) => opt.value === serviceName);
@@ -3120,8 +3116,6 @@
 
             actualizarVistaPreviaCotizacion();
             mostrarSeccion("cotizador", true, true);
-
-            // No enfocar el textarea automáticamente para evitar que se abra el teclado en teléfonos
         }
 
         function consultarCurso(courseName, event) {
@@ -3153,16 +3147,17 @@
 
             if (detailsInput && !detailsInput.value.trim()) {
                 detailsInput.value = "Me interesa apartar lugar en el horario de sábados y domingos de 2:00 PM a 4:00 PM.";
+                marcarErrorCampoCotizador(detailsInput, false);
             }
 
             actualizarVistaPreviaCotizacion();
             mostrarSeccion("cotizador", true, true);
-
-            // No enfocar el textarea automáticamente para evitar que se abra el teclado en teléfonos
         }
 
         function consultarDesdeLightbox() {
-            const detail = currentLightboxTitle ? ` (${currentLightboxTitle})` : "";
+            const activeCard = itemsLightboxActivos[indiceLightboxActual];
+            const title = (activeCard && activeCard.getAttribute("data-title")) || "";
+            const detail = title ? ` (${title})` : "";
             const msg = lightboxEsCurso
                 ? `Hola Arrezola, vi las fotos de sus cursos${detail} y me gustaría informes e inscribirme (presencial o en línea).`
                 : `Hola Arrezola, vi un trabajo en su galería${detail} y me gustaría cotizar algo similar.`;
@@ -3176,6 +3171,21 @@
 
             if (selectEl.value === "Otra") {
                 inputEl.focus();
+            }
+        }
+
+        function ajustarModalidadSegunServicio() {
+            const serviceSelect = document.getElementById("quote-service");
+            const modalitySelect = document.getElementById("quote-modality");
+            if (!serviceSelect || !modalitySelect) return;
+
+            const esCurso = serviceSelect.value.startsWith("Curso:");
+            const modalidadActual = modalitySelect.value;
+
+            if (esCurso && (!modalidadActual || modalidadActual === "A Domicilio" || modalidadActual === "En Taller" || modalidadActual === "Soporte Remoto")) {
+                modalitySelect.value = "Curso Presencial";
+            } else if (!esCurso && serviceSelect.value && (modalidadActual === "Curso Presencial" || modalidadActual === "Curso En Línea")) {
+                modalitySelect.value = "A Domicilio";
             }
         }
 
@@ -3199,7 +3209,10 @@
             const detalles = detailsInput ? detailsInput.value.trim() : "";
 
             if (!detalles && !permitirVacio) {
-                return { error: "Por favor escribe brevemente los detalles del problema, curso o requerimiento antes de continuar." };
+                return {
+                    error: "Falta completar: escribe brevemente los detalles del problema, curso o requerimiento antes de continuar.",
+                    focusEl: detailsInput
+                };
             }
 
             const lines = [
@@ -3276,6 +3289,7 @@
         }
 
         function actualizarVistaPreviaCotizacion() {
+            ajustarModalidadSegunServicio();
             actualizarVisibilidadLocalidadCotizador();
             const previewEl = document.getElementById("quote-preview");
             if (!previewEl) return;
@@ -3283,9 +3297,16 @@
             previewEl.textContent = message || "";
         }
 
+        function marcarErrorCampoCotizador(el, hayError) {
+            if (!el) return;
+            el.classList.toggle("border-rose-500", hayError);
+            el.setAttribute("aria-invalid", hayError ? "true" : "false");
+        }
+
         function limpiarFormularioCotizador() {
             const form = document.getElementById("quote-form");
             const feedbackBox = document.getElementById("quote-feedback");
+            marcarErrorCampoCotizador(document.getElementById("quote-details"), false);
             if (form) form.reset();
             if (feedbackBox) {
                 feedbackBox.textContent = "";
@@ -3298,14 +3319,23 @@
         function copiarMensajeCotizacion() {
             const feedbackBox = document.getElementById("quote-feedback");
             const textEl = document.getElementById("copy-quote-text");
-            const { message, error } = construirMensajeCotizacion(false);
+            const detailsInput = document.getElementById("quote-details");
+            const { message, error, focusEl } = construirMensajeCotizacion(false);
+
+            marcarErrorCampoCotizador(detailsInput, Boolean(error));
 
             if (error) {
                 if (feedbackBox) {
                     feedbackBox.textContent = error;
                     feedbackBox.classList.remove("hidden");
                 }
+                if (focusEl) focusEl.focus();
                 return;
+            }
+
+            if (feedbackBox) {
+                feedbackBox.textContent = "";
+                feedbackBox.classList.add("hidden");
             }
 
             copiarTextoConFallback(message, () => {
@@ -3327,13 +3357,17 @@
             event.preventDefault();
             try {
                 const feedbackBox = document.getElementById("quote-feedback");
-                const { message, error } = construirMensajeCotizacion(false);
+                const detailsInput = document.getElementById("quote-details");
+                const { message, error, focusEl } = construirMensajeCotizacion(false);
+
+                marcarErrorCampoCotizador(detailsInput, Boolean(error));
 
                 if (error) {
                     if (feedbackBox) {
                         feedbackBox.textContent = error;
                         feedbackBox.classList.remove("hidden");
                     }
+                    if (focusEl) focusEl.focus();
                     return;
                 }
 
@@ -3396,8 +3430,6 @@
             const title = card.getAttribute("data-title") || "";
             const specs = card.getAttribute("data-specs") || "";
 
-            currentLightboxTitle = title;
-
             const imgEl = document.getElementById("lightbox-img");
             if (imgEl && img) {
                 imgEl.dataset.fallbackApplied = "";
@@ -3420,13 +3452,23 @@
             document.getElementById("lightbox-next-btn").classList.toggle("hidden", !showArrows);
         }
 
+        function obtenerElementosEnfocablesLightbox() {
+            const modal = document.getElementById("lightbox-modal");
+            if (!modal) return [];
+            return Array.from(modal.querySelectorAll("button:not(.hidden):not([disabled])"));
+        }
+
         function openLightbox(card, selector = "#gallery-grid .gallery-item:not(.hidden)", esCurso = false) {
             try {
+                disparadorLightbox = document.activeElement instanceof HTMLElement ? document.activeElement : card;
                 lightboxEsCurso = Boolean(esCurso);
                 itemsLightboxActivos = Array.from(document.querySelectorAll(selector));
                 const idx = itemsLightboxActivos.indexOf(card);
                 renderizarTarjetaLightbox(idx >= 0 ? idx : 0);
-                document.getElementById("lightbox-modal").classList.remove("hidden");
+                const modal = document.getElementById("lightbox-modal");
+                if (modal) modal.classList.remove("hidden");
+                const closeBtn = document.getElementById("lightbox-close-btn");
+                if (closeBtn) closeBtn.focus();
             } catch (error) {
                 console.error("Error al abrir la imagen ampliada:", error);
             }
@@ -3439,7 +3481,12 @@
 
         function closeLightbox() {
             const modal = document.getElementById("lightbox-modal");
-            if (modal) modal.classList.add("hidden");
+            if (!modal || modal.classList.contains("hidden")) return;
+            modal.classList.add("hidden");
+            if (disparadorLightbox && disparadorLightbox.isConnected) {
+                disparadorLightbox.focus();
+            }
+            disparadorLightbox = null;
         }
 
         function actualizarContadoresTexto() {
@@ -3465,9 +3512,25 @@
             buttonEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
         }
 
+        function actualizarBotonSubir() {
+            const scrollTopBtn = document.getElementById("scroll-top-btn");
+            if (!scrollTopBtn) return;
+            const tieneScrollLargo = document.documentElement.scrollHeight > window.innerHeight + 300;
+            if (tieneScrollLargo && window.scrollY > 360) {
+                scrollTopBtn.classList.remove("opacity-0", "pointer-events-none");
+                scrollTopBtn.classList.add("opacity-100");
+            } else {
+                scrollTopBtn.classList.add("opacity-0", "pointer-events-none");
+                scrollTopBtn.classList.remove("opacity-100");
+            }
+        }
+
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
+
+        window.addEventListener("scroll", actualizarBotonSubir, { passive: true });
+        window.addEventListener("resize", actualizarBotonSubir, { passive: true });
 
         document.addEventListener("DOMContentLoaded", () => {
             try {
@@ -3534,7 +3597,12 @@
                 // Contadores de texto en tiempo real y gesto deslizar (swipe) en Lightbox
                 const qDetailsEl = document.getElementById("quote-details");
                 const rCommentEl = document.getElementById("rev-comment");
-                if (qDetailsEl) qDetailsEl.addEventListener("input", actualizarContadoresTexto);
+                if (qDetailsEl) {
+                    qDetailsEl.addEventListener("input", () => {
+                        marcarErrorCampoCotizador(qDetailsEl, false);
+                        actualizarContadoresTexto();
+                    });
+                }
                 if (rCommentEl) rCommentEl.addEventListener("input", actualizarContadoresTexto);
                 actualizarContadoresTexto();
 
@@ -3558,26 +3626,25 @@
                     }, { passive: true });
                 }
 
-                const scrollTopBtn = document.getElementById("scroll-top-btn");
-                const actualizarBotonSubir = () => {
-                    if (!scrollTopBtn) return;
-                    const tieneScrollLargo = document.documentElement.scrollHeight > window.innerHeight + 300;
-                    if (tieneScrollLargo && window.scrollY > 360) {
-                        scrollTopBtn.classList.remove("opacity-0", "pointer-events-none");
-                        scrollTopBtn.classList.add("opacity-100");
-                    } else {
-                        scrollTopBtn.classList.add("opacity-0", "pointer-events-none");
-                        scrollTopBtn.classList.remove("opacity-100");
-                    }
-                };
-                window.addEventListener("scroll", actualizarBotonSubir);
-                window.addEventListener("resize", actualizarBotonSubir);
-
                 document.addEventListener("keydown", (e) => {
                     const lightboxOpen = !document.getElementById("lightbox-modal").classList.contains("hidden");
                     if (lightboxOpen) {
                         if (e.key === "ArrowLeft") navegarLightbox(-1);
                         if (e.key === "ArrowRight") navegarLightbox(1);
+                        if (e.key === "Tab") {
+                            const focusables = obtenerElementosEnfocablesLightbox();
+                            if (focusables.length > 0) {
+                                const first = focusables[0];
+                                const last = focusables[focusables.length - 1];
+                                if (e.shiftKey && document.activeElement === first) {
+                                    e.preventDefault();
+                                    last.focus();
+                                } else if (!e.shiftKey && document.activeElement === last) {
+                                    e.preventDefault();
+                                    first.focus();
+                                }
+                            }
+                        }
                     }
                     if (e.key === "Escape") {
                         closeLightbox();
