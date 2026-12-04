@@ -2572,7 +2572,7 @@
             return String(texto || "")
                 .toLowerCase()
                 .normalize("NFD")
-                .replace(/[̀-ͯ]/g, "");
+                .replace(/[\u0300-\u036f]/g, "");
         }
 
         function seleccionarCategoriaServicio(cat) {
@@ -3273,8 +3273,7 @@
                 `• Detalles: ${detalles || "(Pendiente de describir)"}`
             ].filter(Boolean);
 
-            return { message: lines.join("
-") };
+            return { message: lines.join("\n") };
         }
 
         function crearSvgRespaldo(etiqueta) {
